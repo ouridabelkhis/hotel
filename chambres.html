@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Élysée Grand Hôtel — Chambres & Suites</title>
+  
+  <link rel="stylesheet" href="chambres.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">✦ ÉLYSÉE GRAND</a>
+  <div class="nav-center">
+    <a href="index.html">Accueil</a>
+    <a href="chambres.html" class="active">Chambres</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+  <div class="nav-right">
+    <a href="connexion1.html" class="btn-nav btn-nav-outline">Connexion</a>
+    <a href="inscription.html" class="btn-nav btn-nav-gold">S'inscrire</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="s-label">Nos hébergements</div>
+  <h1>Chambres &amp; Suites</h1>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filtrer :</span>
+  <button class="filter-btn active" onclick="filterRooms('all', this)">Tout voir</button>
+  <button class="filter-btn" onclick="filterRooms('classic', this)">Classique</button>
+  <button class="filter-btn" onclick="filterRooms('suite', this)">Suites</button>
+  <button class="filter-btn" onclick="filterRooms('prestige', this)">Prestige</button>
+</div>
+
+<section>
+  <div class="rooms-grid" id="all-rooms"></div>
+</section>
+
+<footer>
+  <div class="footer-bottom">© 2026 Élysée Grand Hôtel · Tous droits réservés</div>
+</footer>
+
+<script>
+  const ROOMS = [
+    {
+      name: "Chambre Classique",
+      desc: "Élégance intemporelle, literie Percale 400 fils, vue sur les jardins intérieurs.",
+      price: 12000, badge: "Populaire",
+      image: "image/Classique.jpg",
+      features: ["20 m²", "Lit double", "Vue jardin", "Wi-Fi gratuit"],
+      category: "classic"
+    },
+    {
+      name: "Chambre Supérieure",
+      desc: "Grand lit king-size, salle de bain en marbre de Carrare, mini-bar premium.",
+      price: 20000, badge: "Comfort+",
+      image: "image/Supérieure.jpg",
+      features: ["30 m²", "Lit King", "Marbre Carrare", "Mini-bar"],
+      category: "classic"
+    },
+    {
+      name: "Suite Deluxe",
+      desc: "Salon séparé, terrasse privée panoramique, service en chambre 24h.",
+      price: 35000, badge: "Luxe",
+      image: "image/Deluxe.jpg",
+      features: ["55 m²", "Salon séparé", "Terrasse privée", "Room service 24h"],
+      category: "suite"
+    },
+    {
+      name: "Suite Présidentielle",
+      desc: "Deux chambres, butler personnel, jacuzzi privatif, vue 360° sur la ville.",
+      price: 60000, badge: "Prestige",
+      image: "image/Présidentielle.jpg",
+      features: ["120 m²", "2 chambres", "Jacuzzi privatif", "Butler personnel"],
+      category: "prestige"
+    },
+     {
+      name: "Chambre Classique",
+      desc: "Élégance intemporelle, literie Percale 400 fils, vue sur les jardins intérieurs.",
+      price: 12000, badge: "Populaire",
+      image: "image/Classique1.jpg",
+      features: ["20 m²", "Lit double", "Vue jardin", "Wi-Fi gratuit"],
+      category: "classic"
+    },
+     {
+      name: "Chambre Classique",
+      desc: "Élégance intemporelle, literie Percale 400 fils, vue sur les jardins intérieurs.",
+      price: 12000, badge: "Populaire",
+      image: "image/Classique2.jpg",
+      features: ["20 m²", "Lit double", "Vue jardin", "Wi-Fi gratuit"],
+      category: "classic"
+    },
+    {
+      name: "Suite Deluxe",
+      desc: "Salon séparé, terrasse privée panoramique, service en chambre 24h.",
+      price: 35000, badge: "Luxe",
+      image: "image/Deluxe1.jpg",
+      features: ["55 m²", "Salon séparé", "Terrasse privée", "Room service 24h"],
+      category: "suite"
+    },
+    {
+      name: "Suite Présidentielle",
+      desc: "Deux chambres, butler personnel, jacuzzi privatif, vue 360° sur la ville.",
+      price: 60000, badge: "Prestige",
+      image: "image/Présidentielle1.jpg",
+      features: ["120 m²", "2 chambres", "Jacuzzi privatif", "Butler personnel"],
+      category: "prestige"
+    },
+     {
+      name: "Chambre Supérieure",
+      desc: "Grand lit king-size, salle de bain en marbre de Carrare, mini-bar premium.",
+      price: 20000, badge: "Comfort+",
+      image: "image/Supérieure1.jpg",
+      features: ["30 m²", "Lit King", "Marbre Carrare", "Mini-bar"],
+      category: "classic"
+    },
+  ];
+
+  function renderRooms(filter) {
+    const el = document.getElementById('all-rooms');
+    const filtered = filter === 'all' ? ROOMS : ROOMS.filter(r =>
+      r.category === filter ||
+      (filter === 'suite' && (r.category === 'suite' || r.category === 'prestige'))
+    );
+    el.innerHTML = filtered.map(r => `
+      <div class="room-card">
+        <div class="room-thumb">
+          <img src="${r.image}" alt="${r.name}">
+          <div class="room-badge">${r.badge}</div>
+        </div>
+        <div class="room-body">
+          <div class="room-name">${r.name}</div>
+          <div class="room-desc">${r.desc}</div>
+          <div class="room-features">
+            ${r.features.map(f => `<span class="feature-tag">${f}</span>`).join('')}
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="from">à partir de</div>
+              <span class="amount">${r.price}DA</span>
+              <span class="per">/nuit</span>
+            </div>
+            <a href="reservation.html?room=${r.price}" class="btn-book">Réserver</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterRooms(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderRooms(filter);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const checkin = params.get('checkin');
+  const checkout = params.get('checkout');
+  if (checkin) sessionStorage.setItem('eg_checkin', checkin);
+  if (checkout) sessionStorage.setItem('eg_checkout', checkout);
+
+  renderRooms('all');
+</script>
+</body>
+</html>

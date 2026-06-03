@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+  <title>Élysée Grand Hôtel — Inscription</title>
+  <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+<a class="back-link" href="index.html">← Retour à l'accueil</a>
+
+<div class="auth-card">
+  <div class="auth-header">
+    <a href="index.html" class="auth-logo">✦ ÉLYSÉE GRAND</a>
+    <div class="auth-tabs">
+      <a href="connexion1.html" class="auth-tab">Connexion</a>
+      <a href="inscription.html" class="auth-tab active">Inscription</a>
+    </div>
+  </div>
+
+  <div class="auth-body">
+    <div class="auth-form active">
+      <div class="msg-error" id="signup-error"></div>
+      <div class="msg-success" id="signup-success"></div>
+
+      <div class="f-row">
+        <div class="f-group">
+          <label>Prénom</label>
+          <input type="text" id="su-fname" placeholder="votre prénom" />
+        </div>
+        <div class="f-group">
+          <label>Nom</label>
+          <input type="text" id="su-lname" placeholder="votre nom" />
+        </div>
+      </div>
+      <div class="f-group">
+        <label>Adresse email</label>
+        <input type="email" id="su-email" placeholder="votre@email.com" />
+      </div>
+      <div class="f-group">
+        <label>Téléphone</label>
+        <input type="tel" id="su-phone" placeholder="+213 XXX XXX XXX" />
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label>Mot de passe</label>
+          <input type="password" id="su-pwd" placeholder="••••••••" />
+        </div>
+        <div class="f-group">
+          <label>Confirmer</label>
+          <input type="password" id="su-pwd2" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <button class="btn-submit" id="btn-signup">Créer mon compte</button>
+      <div class="auth-note">
+        Déjà inscrit ?
+        <a href="connexion1.html">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="auth-footer-links">
+  <a href="chambres.html">Nos chambres</a>
+  <a href="reservation.html">Réserver</a>
+  <a href="#">Aide</a>
+</div>
+
+<script > document.addEventListener('DOMContentLoaded', () => {
+  const btnSignup = document.getElementById('btn-signup');
+  
+  if (btnSignup) {
+    btnSignup.addEventListener('click', doSignup);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSignup();
+  });
+});
+
+function clearMsgs() {
+  ['signup-error', 'signup-success'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.display = 'none'; el.textContent = ''; }
+  });
+}
+
+function showMsg(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function doSignup() {
+  clearMsgs();
+  const fname = document.getElementById('su-fname').value.trim();
+  const lname = document.getElementById('su-lname').value.trim();
+  const email = document.getElementById('su-email').value.trim();
+  const phone = document.getElementById('su-phone').value.trim();
+  const pwd = document.getElementById('su-pwd').value;
+  const pwd2 = document.getElementById('su-pwd2').value;
+  
+  if (!fname || !lname || !email || !pwd) { 
+    showMsg('signup-error', 'Veuillez remplir tous les champs obligatoires.'); 
+    return; 
+  }
+  if (pwd !== pwd2) { 
+    showMsg('signup-error', 'Les mots de passe ne correspondent pas.'); 
+    return; 
+  }
+  if (pwd.length < 6) { 
+    showMsg('signup-error', 'Le mot de passe doit contenir au moins 6 caractères.'); 
+    return; 
+  }
+  
+  const users = JSON.parse(localStorage.getItem('eg_users') || '[]');
+  if (users.find(u => u.email === email)) { 
+    showMsg('signup-error', 'Cet email est déjà utilisé.'); 
+    return; 
+  }
+  
+  const newUser = { fname, lname, email, phone, pwd: btoa(pwd) };
+  users.push(newUser);
+  localStorage.setItem('eg_users', JSON.stringify(users));
+  sessionStorage.setItem('eg_current_user', JSON.stringify(newUser));
+  
+  showMsg('signup-success', `Compte créé avec succès ! Bienvenue, ${fname} ! Redirection…`);
+  setTimeout(() => { window.location.href = 'index.html'; }, 1400);
+}</script>
+</body>
+</html>

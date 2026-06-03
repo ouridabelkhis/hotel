@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élysée Grand Hôtel — Connexion</title>
+  <link rel="stylesheet" href="connexion1.css">
+</head>
+<body>
+
+<a class="back-link" href="index.html">← Retour à l'accueil</a>
+
+<div class="auth-card">
+  <div class="auth-header">
+    <a href="index.html" class="auth-logo">✦ ÉLYSÉE GRAND</a>
+    <div class="auth-tabs">
+      <a href="connexion1.html" class="auth-tab active">Connexion</a>
+      <a href="inscription.html" class="auth-tab">Inscription</a>
+    </div>
+  </div>
+
+  <div class="auth-body">
+    <div class="auth-form active">
+      <div class="msg-error" id="login-error"></div>
+      <div class="msg-success" id="login-success"></div>
+
+      <div class="f-group">
+        <label>Adresse email</label>
+        <input type="email" id="login-email" placeholder="votre@email.com" />
+      </div>
+      <div class="f-group">
+        <label>Mot de passe</label>
+        <input type="password" id="login-pwd" placeholder="••••••••" />
+      </div>
+
+      <button class="btn-submit" id="btn-login">Se connecter</button>
+      <div class="auth-note">
+        Pas encore de compte ?
+        <a href="inscription.html">S'inscrire gratuitement</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="auth-footer-links">
+  <a href="chambres.html">Nos chambres</a>
+  <a href="reservation.html">Réserver</a>
+  <a href="#">Aide</a>
+</div>
+
+
+<script >  document.addEventListener('DOMContentLoaded', () => {
+  const btnLogin = document.getElementById('btn-login');
+  
+  if (btnLogin) {
+    btnLogin.addEventListener('click', doLogin);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+});
+
+function clearMsgs() {
+  ['login-error', 'login-success'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.display = 'none'; el.textContent = ''; }
+  });
+}
+
+function showMsg(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function doLogin() {
+  clearMsgs();
+  const email = document.getElementById('login-email').value.trim();
+  const pwd = document.getElementById('login-pwd').value;
+  
+  if (!email || !pwd) { 
+    showMsg('login-error', 'Veuillez remplir tous les champs.'); 
+    return; 
+  }
+  
+  const users = JSON.parse(localStorage.getItem('eg_users') || '[]');
+  const user = users.find(u => u.email === email && u.pwd === btoa(pwd));
+  
+  if (!user) { 
+    showMsg('login-error', 'Email ou mot de passe incorrect.'); 
+    return; 
+  }
+  
+  showMsg('login-success', `Bienvenue, ${user.fname} ! Redirection en cours…`);
+  sessionStorage.setItem('eg_current_user', JSON.stringify(user));
+  
+  setTimeout(() => {
+    const redirect = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+    window.location.href = redirect;
+  }, 1200);
+}</script>
+</body>
+</html>

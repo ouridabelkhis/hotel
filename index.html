@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  
+  <title>Élysée Grand Hôtel — Accueil</title>
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">✦ ÉLYSÉE GRAND</a>
+  <div class="nav-center">
+    <a href="index.html" class="active">Accueil</a>
+    <a href="chambres.html">Chambres</a>
+    <a href="reservation.html">Réserver</a>
+  </div>
+  <div class="nav-right">
+    <a href="connexion1.html" class="btn-nav btn-nav-outline">Connexion</a>
+    <a href="inscription.html" class="btn-nav btn-nav-gold">S'inscrire</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">✦ Depuis 1990 ✦</div>
+  <h1>ÉLYSÉE<br><em>GRAND</em></h1>
+  <p>Un refuge de luxe au cœur de la ville, où chaque séjour devient un souvenir inoubliable.</p>
+ 
+</div>
+
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">104</div><div class="stat-lbl">Suites</div></div>
+  <div class="stat"><div class="stat-num">5 ★</div><div class="stat-lbl">Étoiles</div></div>
+  <div class="stat"><div class="stat-num">35+</div><div class="stat-lbl">Ans d'excellence</div></div>
+  <div class="stat"><div class="stat-num">12k+</div><div class="stat-lbl">Clients satisfaits</div></div>
+</div>
+
+
+<section class="center">
+  <div class="s-label">Nos hébergements</div>
+  <div class="s-title">Chambres &amp; Suites</div>
+  <div class="rooms-grid" id="home-rooms"></div>
+</section>
+
+<section class="dark-section center">
+  <div class="s-label">Services exclusifs</div>
+  <div class="s-title">Nos Prestations</div>
+  <div class="amenities-grid">
+    <div class="amenity"><div class="amenity-icon">🍽️</div><div class="amenity-name">Restaurant Gastronomique</div></div>
+    <div class="amenity"><div class="amenity-icon">💆</div><div class="amenity-name">Spa &amp; Bien-être</div></div>
+    <div class="amenity"><div class="amenity-icon">🏊</div><div class="amenity-name">Piscine Intérieure</div></div>
+    <div class="amenity"><div class="amenity-icon">🏋️</div><div class="amenity-name">Salle de Sport</div></div>
+    <div class="amenity"><div class="amenity-icon">🚗</div><div class="amenity-name">Service Voiturier</div></div>
+    <div class="amenity"><div class="amenity-icon">🌐</div><div class="amenity-name">Wi-Fi Premium</div></div>
+    <div class="amenity"><div class="amenity-icon">🍸</div><div class="amenity-name">Bar Panoramique</div></div>
+    <div class="amenity"><div class="amenity-icon">👶</div><div class="amenity-name">Garde d'enfants</div></div>
+  </div>
+</section>
+
+
+<section class="center">
+  <div class="s-label">Témoignages</div>
+  <div class="s-title">Ce que disent nos hôtes</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Un séjour absolument magique. Le personnel est attentionné, les chambres somptueuses et la vue imprenable."</div>
+      <div class="testi-author">Sophie M.</div>
+      <div class="testi-origin">Paris, France</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"La suite présidentielle dépasse toutes les attentes. Un niveau de luxe et de service incomparable."</div>
+      <div class="testi-author">Ahmed K.</div>
+      <div class="testi-origin">Alger, Algérie</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Le restaurant gastronomique est à lui seul une raison de revenir. Cuisine raffinée et service impeccable."</div>
+      <div class="testi-author">Elena R.</div>
+      <div class="testi-origin">Milan, Italie</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <span class="footer-logo">✦ ÉLYSÉE GRAND</span>
+      <p>97 RUE BAZIZE<br> TIZI-OUZOU , Algérie</p>
+      <p style="margin-top:8px">0779691362</p>
+      <p>contact@elyseegrand.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="chambre.html">Chambres</a>
+      <a href="reservation.html">Réservation</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <p>Restaurant gastronomique</p>
+      <p>Spa &amp; Bien-être</p>
+      <p>Salles de conférences</p>
+      <p>Événements privés</p>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <p>Conditions générales</p>
+      <p>Politique de confidentialité</p>
+      <p>Annulation &amp; Remboursement</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Élysée Grand Hôtel · Tous droits réservés · Fait avec ♥ en Algérie</div>
+</footer>
+
+
+<script>
+  const ROOMS = [
+    { name:"Chambre Classique", desc:"Élégance intemporelle, literie Percale 400 fils, vue sur les jardins intérieurs.", price:120, badge:"Populaire", emoji:"🛏️", bg:"#F0EAE0" },
+    { name:"Chambre Supérieure", desc:"Grand lit king-size, salle de bain en marbre de Carrare, mini-bar premium.", price:200, badge:"Comfort+", emoji:"🛎️", bg:"#E8E0F0" },
+    { name:"Suite Deluxe", desc:"Salon séparé, terrasse privée panoramique, service en chambre 24h.", price:350, badge:"Luxe", emoji:"🌟", bg:"#F0E8E0" },
+    { name:"Suite Présidentielle", desc:"Deux chambres, butler personnel, jacuzzi privatif, vue 360° sur la ville.", price:600, badge:"Prestige", emoji:"👑", bg:"#E0EAF0" },
+  ];
+
+  function renderRooms() {
+    const el = document.getElementById('home-rooms');
+    el.innerHTML = ROOMS.map(r => `
+      <div class="room-card" onclick="bookRoom('${r.name}',${r.price})">
+        <div class="room-thumb" style="background:${r.bg}">
+          ${r.emoji}
+          <div class="room-badge">${r.badge}</div>
+        </div>
+        <div class="room-body">
+          <div class="room-name">${r.name}</div>
+          <div class="room-desc">${r.desc}</div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="from">à partir de</div>
+              <span class="amount">${r.price}€</span>
+              <span class="per">/nuit</span>
+            </div>
+            <button class="btn-book">Réserver</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function bookRoom(name, price) {
+    window.location.href = `reservation.html?room=${price}`;
+  }
+
+  function searchRooms() {
+    const ci = document.getElementById('h-checkin').value;
+    const co = document.getElementById('h-checkout').value;
+    let url = 'chambres.html';
+    const params = [];
+    if (ci) params.push('checkin=' + ci);
+    if (co) params.push('checkout=' + co);
+    if (params.length) url += '?' + params.join('&');
+    window.location.href = url;
+  }
+
+  
+  const today = new Date();
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  const fmt = d => d.toISOString().split('T')[0];
+  document.getElementById('h-checkin').value = fmt(today);
+  document.getElementById('h-checkout').value = fmt(tomorrow);
+  
+
+  renderRooms();
+   function loadProfile() {
+    if (!currentUser) return;
+    const initials = (currentUser.fname[0] + currentUser.lname[0]).toUpperCase();
+    document.getElementById('profile-avatar-big').textContent = initials;
+    document.getElementById('profile-name-big').textContent = currentUser.fname + ' ' + currentUser.lname;
+    document.getElementById('profile-email-big').textContent = currentUser.email;
+    document.getElementById('ps-fname').value = currentUser.fname;
+    document.getElementById('ps-lname').value = currentUser.lname;
+    document.getElementById('ps-email').value = currentUser.email;
+    document.getElementById('ps-phone').value = currentUser.phone || '';
+    const myRes = reservations.filter(r => r.email === currentUser.email);
+    const resList = document.getElementById('res-list');
+    if (myRes.length === 0) {
+      resList.innerHTML = `<p style="color:var(--muted); font-size:0.88rem; padding: 1rem 0;">Aucune réservation pour le moment. <span style="color:var(--gold); cursor:pointer; font-weight:700" onclick="goTo('reservation')">Réserver maintenant →</span></p>`;
+    } else {
+      resList.innerHTML = myRes.reverse().map(r => `
+        <div class="res-item">
+          <div class="res-info">
+            <div class="res-room">${r.room}</div>
+            <div class="res-dates">${new Date(r.checkin).toLocaleDateString('fr-FR')} → ${new Date(r.checkout).toLocaleDateString('fr-FR')} · ${r.nights} nuit${r.nights > 1 ? 's' : ''} · ${r.total}€</div>
+          </div>
+          <div>
+            <span class="res-badge badge-confirmed">Confirmée</span>
+            <div style="font-size:0.7rem; color:var(--muted); text-align:right; margin-top:4px">${r.ref}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function showProfileTab(tab) {
+    document.querySelectorAll('.profile-nav-item').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('profile-reservations').style.display = tab === 'reservations' ? 'flex' : 'none';
+    document.getElementById('profile-settings').style.display = tab === 'settings' ? 'block' : 'none';
+    if (tab === 'reservations') document.getElementById('profile-reservations').style.flexDirection = 'column';
+  }
+
+  function saveSettings() {
+    if (!currentUser) return;
+    const users = JSON.parse(localStorage.getItem('eg_users') || '[]');
+    const idx = users.findIndex(u => u.email === currentUser.email);
+    currentUser.fname = document.getElementById('ps-fname').value.trim() || currentUser.fname;
+    currentUser.lname = document.getElementById('ps-lname').value.trim() || currentUser.lname;
+    currentUser.phone = document.getElementById('ps-phone').value.trim();
+    if (idx > -1) { users[idx] = currentUser; localStorage.setItem('eg_users', JSON.stringify(users)); }
+    updateNavUser();
+    loadProfile();
+    alert('Informations enregistrées avec succès !');
+  }
+
+  
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAuth();
+    if (e.key === 'Enter') {
+      const modal = document.getElementById('auth-modal');
+      if (modal.classList.contains('open')) {
+        const activeForm = document.querySelector('.auth-form.active');
+        if (activeForm && activeForm.id === 'form-login') doLogin();
+        if (activeForm && activeForm.id === 'form-signup') doSignup();
+      }
+    }
+  });
+
+ 
+  function init() {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const fmt = d => d.toISOString().split('T')[0];
+    ['h-checkin','r-checkin'].forEach(id => { const el = document.getElementById(id); if (el) el.value = fmt(today); });
+    ['h-checkout','r-checkout'].forEach(id => { const el = document.getElementById(id); if (el) el.value = fmt(tomorrow); });
+    renderRooms('home-rooms');
+    updatePrice();
+  }
+
+  init();
+   
+  
+  
+</script>
+</body>
+</html>

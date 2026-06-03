@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  
+  <title>Élysée Grand Hôtel — Réservation</title>
+  <link rel="stylesheet" href="reservation.css">
+  
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">✦ ÉLYSÉE GRAND</a>
+  <div class="nav-center">
+    <a href="index.html">Accueil</a>
+    <a href="chambres.html">Chambres</a>
+    <a href="reservation.html" class="active">Réserver</a>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <a href="connexion1.html" class="btn-nav btn-nav-outline">Connexion</a>
+    <a href="inscription.html" class="btn-nav btn-nav-gold">S'inscrire</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="s-label">Votre séjour</div>
+  <h1>Réservation en ligne</h1>
+</div>
+
+<section>
+  
+  <div class="form-wrapper" id="form-section">
+    <div class="login-prompt" id="login-prompt">
+      <span>💡</span>
+      <span><a href="connexion1.html">Connectez-vous</a> pour pré-remplir vos informations et retrouver vos réservations.</span>
+    </div>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="f-group">
+          <label>Prénom *</label>
+          <input type="text" id="r-fname" placeholder="ourida" />
+        </div>
+        <div class="f-group">
+          <label>Nom *</label>
+          <input type="text" id="r-lname" placeholder="blk" />
+        </div>
+        <div class="f-group">
+          <label>Email *</label>
+          <input type="email" id="r-email" placeholder="blkourida@exemple.fr" />
+        </div>
+        <div class="f-group">
+          <label>Téléphone</label>
+          <input type="tel" id="r-phone" placeholder="+213 XXX XXX XXX" />
+        </div>
+        <div class="f-group">
+          <label>Date d'arrivée *</label>
+          <input type="date" id="r-checkin" onchange="updatePrice()" />
+        </div>
+        <div class="f-group">
+          <label>Date de départ *</label>
+          <input type="date" id="r-checkout" onchange="updatePrice()" />
+        </div>
+        <div class="f-group">
+          <label>Type de chambre</label>
+          <select id="r-room" onchange="updatePrice()">
+            <option value="1200">Chambre Classique — 1200DA/nuit</option>
+            <option value="2000">Chambre Supérieure — 2000DA/nuit</option>
+            <option value="3500">Suite Deluxe — 3500DA/nuit</option>
+            <option value="6000">Suite Présidentielle — 6000DA/nuit</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Nombre de voyageurs</label>
+          <select id="r-guests">
+            <option>1 personne</option>
+            <option selected>2 personnes</option>
+            <option>3 personnes</option>
+            <option>4 personnes</option>
+          </select>
+        </div>
+        <div class="f-group full">
+          <label>Demandes spéciales</label>
+          <textarea id="r-special" rows="2" placeholder="Lit bébé, allergie alimentaire, chambre haute…"></textarea>
+        </div>
+      </div>
+      <div class="price-summary" id="price-summary"></div>
+      <button class="btn-confirm" onclick="confirmReservation()">✦ Confirmer la réservation</button>
+    </div>
+  </div>
+
+  
+  <div class="success-card" id="success-card">
+    <div class="success-icon">✅</div>
+    <h2>Réservation Confirmée</h2>
+    <div class="conf-ref" id="conf-ref">EG-00000</div>
+    <div class="conf-details" id="conf-details"></div>
+    
+    <a href="index.html" class="btn-back">Retour à l'accueil</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom">© 2026 Élysée Grand Hôtel · Tous droits réservés</div>
+</footer>
+
+<script>
+  function updatePrice() {
+    const sel = document.getElementById('r-room');
+    const price = parseInt(sel.value);
+    const ci = document.getElementById('r-checkin').value;
+    const co = document.getElementById('r-checkout').value;
+    let nights = 1;
+    if (ci && co) {
+      const diff = Math.round((new Date(co) - new Date(ci)) / 86400000);
+      if (diff > 0) nights = diff;
+    }
+    const base = price * nights;
+    const tax = Math.round(base * 0.1);
+    const total = base + tax;
+    const roomName = sel.options[sel.selectedIndex].text.split(' — ')[0];
+    document.getElementById('price-summary').innerHTML = `
+      <div class="price-row"><span>${roomName} × ${nights} nuit${nights > 1 ? 's' : ''}</span><span>${base}DA</span></div>
+      <div class="price-row"><span>Taxes & frais (100%)</span><span>${tax}€</span></div>
+      <div class="price-row total"><span>Total estimé</span><span>${total}€</span></div>
+    `;
+  }
+
+  function confirmReservation() {
+    const fname = document.getElementById('r-fname').value.trim();
+    const lname = document.getElementById('r-lname').value.trim();
+    const email = document.getElementById('r-email').value.trim();
+    const ci = document.getElementById('r-checkin').value;
+    const co = document.getElementById('r-checkout').value;
+    if (!fname || !lname || !email || !ci || !co) {
+      alert('Veuillez remplir tous les champs obligatoires (*).');
+      return;
+    }
+    if (new Date(co) <= new Date(ci)) {
+      alert('La date de départ doit être après la date d\'arrivée.');
+      return;
+    }
+    const sel = document.getElementById('r-room');
+    const price = parseInt(sel.value);
+    const roomName = sel.options[sel.selectedIndex].text.split(' — ')[0];
+    const nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+    const total = Math.round(price * nights * 1.1);
+    const ref = 'EG-' + Math.floor(Math.random() * 90000 + 10000);
+    const res = { ref, fname, lname, email, room: roomName, checkin: ci, checkout: co, nights, total, status: 'confirmed', date: new Date().toISOString() };
+
+    const reservations = JSON.parse(localStorage.getItem('eg_reservations') || '[]');
+    reservations.push(res);
+    localStorage.setItem('eg_reservations', JSON.stringify(reservations));
+
+    
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('conf-ref').textContent = ref;
+    const d1 = new Date(ci).toLocaleDateString('fr-FR');
+    const d2 = new Date(co).toLocaleDateString('fr-FR');
+    document.getElementById('conf-details').innerHTML = `
+      <strong>${fname} ${lname}</strong><br>
+      ${roomName} · ${nights} nuit${nights > 1 ? 's' : ''}<br>
+      Du <strong>${d1}</strong> au <strong>${d2}</strong><br>
+      Montant total : <strong>${total}DA</strong><br><br>
+      Un email de confirmation a été envoyé à <strong>${email}</strong>.<br>
+      Nous vous attendons avec joie à l'Élysée Grand !
+    `;
+    document.getElementById('success-card').classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+ 
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  const today = new Date();
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  const fmt = d => d.toISOString().split('T')[0];
+
+ 
+  const storedCheckin = sessionStorage.getItem('eg_checkin');
+  const storedCheckout = sessionStorage.getItem('eg_checkout');
+  document.getElementById('r-checkin').value = storedCheckin || fmt(today);
+  document.getElementById('r-checkout').value = storedCheckout || fmt(tomorrow);
+
+  
+  if (roomParam) {
+    const sel = document.getElementById('r-room');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === roomParam) { sel.selectedIndex = i; break; }
+    }
+  }
+
+  
+  const currentUser = JSON.parse(sessionStorage.getItem('eg_current_user') || 'null');
+  if (currentUser) {
+    document.getElementById('r-fname').value = currentUser.fname || '';
+    document.getElementById('r-lname').value = currentUser.lname || '';
+    document.getElementById('r-email').value = currentUser.email || '';
+    document.getElementById('r-phone').value = currentUser.phone || '';
+    document.getElementById('login-prompt').style.display = 'none';
+
+   
+    const navRight = document.getElementById('nav-right');
+    const initials = (currentUser.fname[0] + currentUser.lname[0]).toUpperCase();
+    navRight.innerHTML = `
+      <a href="profil.html" style="display:flex;align-items:center;gap:8px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:5px 14px 5px 8px;text-decoration:none;cursor:pointer;">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">${initials}</div>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.8rem;">${currentUser.fname}</span>
+      </a>
+    `;
+  }
+
+  updatePrice();
+</script>
+</body>
+</html>
